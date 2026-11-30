@@ -2,7 +2,8 @@
 
 Painel de senhas para lanchonetes, feito em um único arquivo HTML, sem dependências e sem servidor. Reúne o balcão (montagem do pedido), a cozinha (fila de preparo) e o painel do cliente (senha chamada, vídeo e promoções) na mesma tela.
 
-<!-- Adicione aqui uma captura de tela: ![Painel](docs/screenshot.png) -->
+<img width="1642" height="727" alt="image" src="https://github.com/user-attachments/assets/10c8d342-cf5d-4c41-b8da-42090d9d564f" />
+
 Funcionalidades
 
 Pedidos e preços
