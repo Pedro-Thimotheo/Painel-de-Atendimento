@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel da Lanchonete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4e4;--surface:#fffdf7;--ink:#2a1d14;--muted:#7a6a5c;--line:#e6d9bf;--red:#d7263d;--red-ink:#fff;--mustard:#f2b705;--mustard-ink:#2a1d14;--green:#2f8f4e;--green-ink:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d140e;--surface:#2a1d14;--ink:#fbf1dc;--muted:#b9a68f;--line:#45301f;--red:#ef4b60;--mustard:#f5c230;--green:#49b36b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d140e;--surface:#2a1d14;--ink:#fbf1dc;--muted:#b9a68f;--line:#45301f;--red:#ef4b60;--mustard:#f5c230;--green:#49b36b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.35}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--red);color:var(--red-ink)}
+header h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+header small{opacity:.9;font-weight:500}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--mustard);color:var(--mustard-ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:16px 20px 28px}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+section{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+h2{margin:0 0 12px;font-size:1.15rem;font-weight:800}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:10px 12px}
+.item:hover{border-color:var(--mustard)}
+.item span{color:var(--muted);font-weight:500;font-size:.9rem}
+.cart{margin:14px 0 0;padding:12px;border:2px dashed var(--line);border-radius:10px;min-height:70px}
+.cart .empty{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{padding:2px 10px;border-radius:8px;background:var(--line);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:12px 0}
+.big{width:100%;font-size:1.15rem;padding:14px;background:var(--green);color:var(--green-ink)}
+.order{border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
+.order .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{font-size:1.9rem;font-weight:800;line-height:1}
+.order ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.order .acts{margin-top:8px;display:flex;gap:6px}
+.list{max-height:460px;overflow-y:auto}
+.empty{color:var(--muted)}
+.call{background:var(--ink);color:var(--bg);border-radius:12px;text-align:center;padding:14px 10px}
+.call .lbl{font-weight:500;opacity:.8}
+.call .now{font-size:clamp(4rem,10vw,7.5rem);font-weight:800;line-height:1;color:var(--mustard)}
+.call .now.flash{animation:pulse 1s ease-in-out 4}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.call .now.flash{animation:none}}
+.ready{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{background:var(--green);color:var(--green-ink);border-radius:10px;padding:6px 14px;font-size:1.7rem;font-weight:800}
+.promo{margin-top:14px;border-radius:12px;padding:16px;min-height:104px;background:var(--mustard);color:var(--mustard-ink);transition:background .4s}
+.promo b{display:block;font-size:1.4rem;font-weight:800}
+.stats{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:.95rem}
+.vid{display:block;width:100%;margin-top:14px;border-radius:12px;background:#000;max-height:260px;object-fit:cover}
+.disc,.dl{color:var(--green);font-weight:700}
+.hint{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--mustard);color:var(--mustard-ink);font-size:.92rem;font-weight:600}
+.tag{font-style:normal;font-size:.75rem;font-weight:800;background:var(--mustard);color:var(--mustard-ink);border-radius:6px;padding:1px 6px}
+.vid[hidden]{display:none}
+.clock{text-align:right;font-weight:700;line-height:1.15}
+.clock b{display:block;font-size:1.6rem}
+.pri{background:var(--red);color:var(--red-ink);border-radius:6px;padding:1px 6px;font-size:.7rem;font-weight:800;font-style:normal;vertical-align:middle}
+.next{border-color:var(--mustard)}
+.opt{display:flex;align-items:center;gap:8px;margin-top:10px}
+.opt input[type=text]{flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt input[type=checkbox]{width:20px;height:20px}
+.wait{margin-top:10px;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;color:var(--muted);font-size:.9rem}
+.sum b{display:block;color:var(--ink);font-size:1.15rem}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Lanchonete Boa Chapa</h1><small>Painel de atendimento</small></div>
+  <div class="clock" aria-hidden="true"><b id="clk">--:--</b><span id="dt"></span></div>
+  <div class="hbtns">
+    <button class="ghost" id="soundBtn">Ligar som do vídeo</button>
+    <button class="ghost" id="addVid">Adicionar vídeos</button>
+    <input type="file" id="vidIn" accept="video/*" multiple hidden>
+    <button class="ghost" id="voiceBtn" aria-pressed="true">Voz ligada</button>
+    <button class="ghost" id="resetBtn">Zerar o dia</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="h-balcao">
+    <h2 id="h-balcao">Balcão: novo pedido</h2>
+    <div class="menu" id="menu"></div>
+    <div class="cart" id="cart"></div>
+    <div class="opt"><input type="text" id="custName" placeholder="Nome do cliente (opcional)" maxlength="20" aria-label="Nome do cliente"></div>
+    <label class="opt"><input type="checkbox" id="prio"> Atendimento prioritário (idoso, gestante, PcD)</label>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="big" id="genBtn" disabled>Gerar senha</button>
+  </section>
+
+  <section aria-labelledby="h-cozinha">
+    <h2 id="h-cozinha">Cozinha: em preparo</h2>
+    <div class="wait" id="nextMsg" style="margin:0 0 10px"></div>
+    <div class="list" id="prep"></div>
+    <h2 style="margin-top:16px">Resumo do dia</h2>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section aria-labelledby="h-painel">
+    <h2 id="h-painel">Painel do cliente</h2>
+    <div class="call" aria-live="polite">
+      <div class="lbl">Senha chamada</div>
+      <div class="now" id="now">---</div>
+      <div class="lbl" id="nowMsg">Aguardando o primeiro pedido</div>
+    </div>
+    <h2 style="margin-top:16px">Prontos para retirar</h2>
+    <div class="ready" id="ready"></div>
+    <div class="wait" id="wait"></div>
+    <video id="vid" class="vid" muted autoplay playsinline hidden></video>
+    <div class="promo" id="promo"></div>
+    <div class="stats"><span id="sPrep"></span><span id="sDone"></span></div>
+  </section>
+</main>
+
+<script>
+const MENU=[
+ {n:"X-Burger",p:18},{n:"X-Bacon",p:24},{n:"X-Salada",p:20},{n:"Hot dog",p:14},
+ {n:"Batata frita",p:16},{n:"Porção de onion rings",p:19},{n:"Refrigerante",p:7},{n:"Suco natural",p:10},
+ {n:"Milkshake",p:15},{n:"Água",p:5}
+];
+const PROMOS=[
+ ["Combo X-Burger","X-Burger + batata frita + refrigerante por R$ 35 (economia de R$ 6)"],
+ ["Dupla de hot dog","Leve 2 hot dogs e pague R$ 24 (economia de R$ 4)"],
+ ["Milkshake em dobro","Na compra de qualquer lanche, o 2º milkshake sai pela metade (R$ 7,50)"],
+ ["Retire no balcão","Escute a chamada e mostre a sua senha"]
+];
+const TAGS={"X-Burger":"Combo R$ 35","Batata frita":"Combo R$ 35","Refrigerante":"Combo R$ 35","Hot dog":"2 por R$ 24","Milkshake":"2º por metade"};
+const LANCHES=["X-Burger","X-Bacon","X-Salada","Hot dog"];
+const qn=(c,n)=>c[MENU.findIndex(m=>m.n===n)]||0;
+// Aplica as promoções automaticamente ao carrinho
+function priceCart(c){
+  let sub=0;Object.keys(c).forEach(k=>{if(c[k]>0)sub+=MENU[k].p*c[k]});
+  const desc=[],hints=[];
+  // Combo X-Burger: X-Burger + Batata frita + Refrigerante = R$ 35 (normal R$ 41)
+  const combo=["X-Burger","Batata frita","Refrigerante"];
+  const nc=Math.min(...combo.map(n=>qn(c,n)));
+  if(nc>0)desc.push({n:"Combo X-Burger ×"+nc,v:nc*6});
+  else{const falta=combo.filter(n=>qn(c,n)===0);
+    if(falta.length<3)hints.push("Falta "+falta.join(" e ")+" para o Combo X-Burger por R$ 35");}
+  // Dupla de hot dog: 2 por R$ 24 (normal R$ 28)
+  const hd=qn(c,"Hot dog");
+  if(hd>=2)desc.push({n:"Dupla de hot dog ×"+Math.floor(hd/2),v:Math.floor(hd/2)*4});
+  if(hd%2===1)hints.push("Mais 1 hot dog e a dupla sai por R$ 24");
+  // Milkshake: 2º pela metade na compra de um lanche
+  const mk=qn(c,"Milkshake"),temLanche=LANCHES.some(n=>qn(c,n)>0);
+  if(mk>0&&!temLanche)hints.push("Leve um lanche e o 2º milkshake sai pela metade");
+  if(mk>=2&&temLanche)desc.push({n:"Milkshake em dobro ×"+Math.floor(mk/2),v:Math.floor(mk/2)*7.5});
+  if(mk%2===1&&temLanche)hints.push("Mais 1 milkshake e o 2º sai pela metade");
+  const off=desc.reduce((a,d)=>a+d.v,0);
+  return {sub,desc,hints,total:sub-off};
+}
+const COLORS=["var(--mustard)","#f08a5d","#9bd17b","#7ec8e3"];
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",");
+const $=id=>document.getElementById(id);
+let S={next:101,orders:[],current:null,voice:true};
+let cart={};
+
+try{const r=localStorage.getItem("lanchonete-v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("lanchonete-v1",JSON.stringify(S))}catch(e){}}
+
+function chime(){
+  if(!S.voice)return;
+  try{const a=new (window.AudioContext||window.webkitAudioContext)(),t=a.currentTime;
+    [880,1175].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);
+      g.gain.setValueAtTime(.2,t+i*.25);g.gain.exponentialRampToValueAtTime(.001,t+i*.25+.4);o.start(t+i*.25);o.stop(t+i*.25+.4)})}catch(e){}
+}
+function speak(n,nm){
+  if(!S.voice||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance("Senha "+n+(nm?", "+nm:"")+", seu pedido está pronto. Retire no balcão.");
+    u.lang="pt-BR";u.rate=.95;speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function renderMenu(){
+  $("menu").innerHTML=MENU.map((m,i)=>`<button class="item" data-i="${i}">${m.n}<span>${brl(m.p)}</span>${TAGS[m.n]?`<em class="tag">${TAGS[m.n]}</em>`:""}</button>`).join("");
+}
+function renderCart(){
+  const ks=Object.keys(cart).filter(k=>cart[k]>0);
+  $("cart").innerHTML=ks.length?ks.map(k=>{const m=MENU[k];
+    return `<div class="row"><span>${m.n}</span><span class="qty"><button data-m="${k}" aria-label="Tirar um ${m.n}">−</button><b>${cart[k]}</b><button data-p="${k}" aria-label="Adicionar um ${m.n}">+</button></span></div>`}).join(""):`<span class="empty">Toque nos itens do cardápio para montar o pedido.</span>`;
+  const P=priceCart(cart);
+  if(ks.length){
+    let h="";
+    if(P.desc.length)h+=`<div class="row"><span>Subtotal</span><span>${brl(P.sub)}</span></div>`+P.desc.map(d=>`<div class="row disc"><span>${d.n}</span><span>− ${brl(d.v)}</span></div>`).join("");
+    h+=P.hints.map(x=>`<div class="hint">${x}</div>`).join("");
+    $("cart").innerHTML+=h;
+  }
+  $("total").textContent=brl(P.total);
+  $("genBtn").disabled=!ks.length;
+}
+function itemsHtml(o){return "<ul>"+o.items.map(i=>`<li>${i.q}× ${i.n}</li>`).join("")+(o.desc||[]).map(d=>`<li class="dl">${d.n}: − ${brl(d.v)}</li>`).join("")+"</ul>"}
+
+const mins=t=>Math.max(0,Math.floor((Date.now()-t)/60000));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function avgMin(){const d=S.orders.filter(o=>o.r&&o.c).slice(-10).map(o=>(o.r-o.c)/60000);return d.length?d.reduce((a,b)=>a+b,0)/d.length:null}
+function render(){
+  const prep=S.orders.filter(o=>o.s==="prep").sort((a,b)=>(b.pr?1:0)-(a.pr?1:0)||a.n-b.n),rdy=S.orders.filter(o=>o.s==="ready"),done=S.orders.filter(o=>o.s==="done");
+  $("prep").innerHTML=prep.length?prep.map((o,i)=>`<div class="order${i===0?" next":""}"><div class="top"><span class="num">${o.n}${o.pr?` <em class="pri">PRIORIDADE</em>`:""}</span><span>${brl(o.t)}</span></div><div class="empty">${o.nm?esc(o.nm)+" · ":""}há ${mins(o.c||Date.now())} min${i===0?" · PRÓXIMO":""}</div>${itemsHtml(o)}<div class="acts"><button data-ready="${o.n}">Pedido pronto</button><button class="ghost" style="color:var(--muted)" data-cancel="${o.n}">Cancelar</button></div></div>`).join(""):`<span class="empty">Nenhum pedido em preparo.</span>`;
+  $("ready").innerHTML=rdy.length?rdy.map(o=>`<button class="chip" data-done="${o.n}" title="Marcar como retirado">${o.n}</button>`).join(""):`<span class="empty">Nenhum pedido pronto.</span>`;
+  $("now").textContent=S.current??"---";
+  const co=S.orders.find(x=>x.n===S.current);
+  $("nowMsg").textContent=S.current?"Retire no balcão"+(co&&co.nm?" · "+co.nm:""):"Aguardando o primeiro pedido";
+  $("sPrep").textContent=prep.length+" em preparo";
+  $("nextMsg").textContent=prep.length?"Próximo a preparar: "+prep[0].n+(prep[0].pr?" (prioridade)":""):"";
+  const av=avgMin();
+  $("wait").textContent=av==null?"Tempo médio de preparo: calculando…":"Tempo médio de preparo: ~"+Math.max(1,Math.round(av))+" min";
+  const fat=S.orders.reduce((a,o)=>a+o.t,0),eco=S.orders.reduce((a,o)=>a+(o.desc||[]).reduce((x,d)=>x+d.v,0),0);
+  $("sum").innerHTML=`<div><b>${S.orders.length}</b>pedidos hoje</div><div><b>${brl(fat)}</b>faturamento</div><div><b>${brl(eco)}</b>em promoções</div><div><b>${av==null?"—":Math.round(av)+" min"}</b>preparo médio</div>`;
+  $("sDone").textContent=done.length+" retirados hoje";
+  save();
+}
+
+$("menu").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;cart[b.dataset.i]=(cart[b.dataset.i]||0)+1;renderCart()};
+$("cart").onclick=e=>{
+  const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");
+  if(m)cart[m.dataset.m]=Math.max(0,cart[m.dataset.m]-1);
+  if(p)cart[p.dataset.p]++;
+  renderCart();
+};
+$("genBtn").onclick=()=>{
+  const items=[];
+  Object.keys(cart).forEach(k=>{if(cart[k]>0)items.push({n:MENU[k].n,q:cart[k]})});
+  if(!items.length)return;
+  const P=priceCart(cart);
+  S.orders.push({n:S.next++,items,t:P.total,desc:P.desc,s:"prep",c:Date.now(),nm:$("custName").value.trim(),pr:$("prio").checked});
+  $("custName").value="";$("prio").checked=false;
+  cart={};renderCart();render();
+};
+$("prep").onclick=e=>{
+  const r=e.target.closest("[data-ready]"),c=e.target.closest("[data-cancel]");
+  if(r){const o=S.orders.find(x=>x.n==r.dataset.ready);o.s="ready";o.r=Date.now();S.current=o.n;render();
+    const el=$("now");el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");chime();speak(o.n,o.nm)}
+  if(c){S.orders=S.orders.filter(x=>x.n!=c.dataset.cancel);render()}
+};
+$("ready").onclick=e=>{const d=e.target.closest("[data-done]");if(!d)return;
+  S.orders.find(x=>x.n==d.dataset.done).s="done";render()};
+$("now").onclick=()=>{if(S.current){const o=S.orders.find(x=>x.n===S.current);speak(S.current,o&&o.nm)}};
+$("voiceBtn").onclick=()=>{S.voice=!S.voice;$("voiceBtn").textContent=S.voice?"Voz ligada":"Voz desligada";$("voiceBtn").setAttribute("aria-pressed",S.voice);save()};
+let rt=null;
+$("resetBtn").onclick=()=>{
+  const b=$("resetBtn");
+  if(!rt){b.textContent="Clique de novo para confirmar";rt=setTimeout(()=>{rt=null;b.textContent="Zerar o dia"},4000);return}
+  clearTimeout(rt);rt=null;b.textContent="Zerar o dia";
+  S={next:101,orders:[],current:null,voice:S.voice};cart={};renderCart();render();
+};
+
+let pi=0;
+function promo(){const p=PROMOS[pi%PROMOS.length],el=$("promo");
+  el.style.background=COLORS[pi%COLORS.length];
+  el.innerHTML=`<b>${p[0]}</b>${p[1]}`;pi++}
+promo();setInterval(promo,6000);
+
+// Vídeos: o arquivo precisa estar na mesma pasta desta página. Para mais vídeos: ["comercial_boa_chapa.mp4","video2.mp4"]
+const VIDEOS=["comercial_boa_chapa.mp4"];
+let vlist=VIDEOS.slice(),vi=0;
+const vid=$("vid");
+let cur=null;
+function playVideo(){
+  if(!vlist.length){vid.hidden=true;return}
+  const src=vlist[vi%vlist.length];vi++;
+  vid.loop=vlist.length===1;
+  if(src!==cur){cur=src;vid.src=src}
+  vid.hidden=false;
+  vid.play().catch(()=>{});
+}
+vid.onended=playVideo;
+vid.onerror=()=>{vid.hidden=true};
+$("soundBtn").onclick=()=>{vid.muted=!vid.muted;$("soundBtn").textContent=vid.muted?"Ligar som do vídeo":"Desligar som do vídeo"};
+$("addVid").onclick=()=>$("vidIn").click();
+$("vidIn").onchange=e=>{vlist=VIDEOS.concat(Array.from(e.target.files).map(f=>URL.createObjectURL(f)));vi=0;cur=null;playVideo()};
+playVideo();
+
+$("voiceBtn").textContent=S.voice?"Voz ligada":"Voz desligada";
+renderMenu();renderCart();render();
+function tick(){const d=new Date();$("clk").textContent=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});$("dt").textContent=d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})}
+tick();setInterval(tick,15000);setInterval(render,30000);
+</script>
+</body>
+</html>
