@@ -70,7 +70,7 @@ Itens e preços do cardápio	array MENU
 Regras de desconto	função priceCart
 Textos dos cartões de promoção	array PROMOS
 Selos nos itens do cardápio	objeto TAGS
-Nome da lanchonete	(<h1>) no cabeçalho do index.html
+Nome da lanchonete no cabeçalho do index.html
 Cores	variáveis CSS no início do style.css (--red, --mustard, --green)
 Senha inicial	next:101 no objeto S (aparece em dois lugares)
 Vídeos	lista VIDEOS, por exemplo ["comercial_boa_chapa.mp4", "video2.mp4"]
