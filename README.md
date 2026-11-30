@@ -38,10 +38,12 @@ Botão "Zerar o dia" com confirmação em dois cliques.
 Tema claro e escuro automático, layout responsivo e suporte a leitores de tela (aria-live na senha chamada).
 Como usar
 Baixe ou clone o repositório.
-Mantenha index.html e comercial_boa_chapa.mp4 na mesma pasta.
+Mantenha index.html, style.css, script.js e comercial_boa_chapa.mp4 na mesma pasta.
 Abra o index.html no navegador. Não há instalação nem build.
 painel-lanchonete/
 ├── index.html
+├── style.css
+├── script.js
 ├── comercial_boa_chapa.mp4
 └── README.md
 Fluxo de atendimento
@@ -57,19 +59,19 @@ Combo X-Burger	X-Burger + batata frita + refrigerante por R$ 35 (normal R$ 41)	R
 Dupla de hot dog	2 hot dogs por R$ 24 (normal R$ 28)	R$ 4 por dupla
 Milkshake em dobro	Com qualquer lanche, o 2º milkshake sai por R$ 7,50	R$ 7,50 por par
 
-As regras ficam na função priceCart do index.html. Ao alterar uma promoção, atualize também os textos em PROMOS e os selos em TAGS.
+As regras ficam na função priceCart do script.js. Ao alterar uma promoção, atualize também os textos em PROMOS e os selos em TAGS.
 
 Personalização
 
-Tudo fica no <script> do index.html:
+O conteúdo fica em script.js (dados e lógica), style.css (visual) e index.html (estrutura):
 
 O que mudar	Onde
 Itens e preços do cardápio	array MENU
 Regras de desconto	função priceCart
 Textos dos cartões de promoção	array PROMOS
 Selos nos itens do cardápio	objeto TAGS
-Nome da lanchonete	<h1> no cabeçalho
-Cores	variáveis CSS no início do <style> (--red, --mustard, --green)
+Nome da lanchonete	(<h1>) no cabeçalho do index.html
+Cores	variáveis CSS no início do style.css (--red, --mustard, --green)
 Senha inicial	next:101 no objeto S (aparece em dois lugares)
 Vídeos	lista VIDEOS, por exemplo ["comercial_boa_chapa.mp4", "video2.mp4"]
 Tempo de troca das promoções	setInterval(promo,6000)
